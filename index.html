@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BRICS Challenge 2026</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- ================= WELCOME SCREEN ================= -->
+
+<div id="welcomeScreen" class="screen">
+
+    <img src="brics.png" class="logo">
+
+    <h1>BRICS Challenge 2026</h1>
+
+    <p>Click the dice to begin.</p>
+
+</div>
+
+<!-- ================= DICE SCREEN ================= -->
+
+<div id="diceScreen" class="screen">
+
+    <h2>Click the Dice to Start</h2>
+
+    <div class="scene">
+
+        <div id="cube">
+
+            <div class="face front">
+                <img src="brics.png">
+            </div>
+
+            <div class="face back">
+                <img src="brazil.png">
+            </div>
+
+            <div class="face right">
+                <img src="russia.png">
+            </div>
+
+            <div class="face left">
+                <img src="india.png">
+            </div>
+
+            <div class="face top">
+                <img src="china.png">
+            </div>
+
+            <div class="face bottom">
+                <img src="southafrica.png">
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= HOME ================= -->
+
+<div id="homeScreen" class="screen">
+
+<h1>BRICS Challenge</h1>
+
+<div class="menu">
+
+<button id="triviaBtn">
+
+<img src="brics.png">
+
+<span>Trivia Quiz</span>
+
+</button>
+
+<button id="nationalityBtn">
+
+<img src="worldmap.png">
+
+<span>Guess the Nationality</span>
+
+</button>
+
+<button id="flagBtn">
+
+<img src="southafrica.png">
+
+<span>Guess the Flag</span>
+
+</button>
+
+</div>
+
+</div>
+
+<!-- ================= MAP ================= -->
+
+<div id="mapScreen" class="screen">
+
+<h2>Select a BRICS Nation</h2>
+
+<div class="mapContainer">
+
+<img src="worldmap.png" id="worldMap">
+
+<button class="pin brazil" data-country="Brazil">📍</button>
+
+<button class="pin russia" data-country="Russia">📍</button>
+
+<button class="pin india" data-country="India">📍</button>
+
+<button class="pin china" data-country="China">📍</button>
+
+<button class="pin southafrica" data-country="South Africa">📍</button>
+
+</div>
+
+</div>
+
+<!-- ================= QUIZ ================= -->
+
+<div id="quizScreen" class="screen">
+
+<div class="topBar">
+
+<div id="questionNumber"></div>
+
+<div id="timer">10</div>
+
+</div>
+
+<h2 id="question"></h2>
+
+<div id="options"></div>
+
+</div>
+
+<!-- ================= RESULT ================= -->
+
+<div id="resultScreen" class="screen">
+
+<h1>Completed</h1>
+
+<p id="scoreText"></p>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

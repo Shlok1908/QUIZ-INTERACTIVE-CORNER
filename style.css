@@ -1,0 +1,974 @@
+/* ==========================================
+   BRICS Challenge 2026
+   STYLE.CSS - PART 1
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#001b44,#003366,#006699);
+    overflow:hidden;
+    color:white;
+}
+
+/* ---------- SCREEN ---------- */
+
+.screen{
+    width:100vw;
+    height:100vh;
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    flex-direction:column;
+
+    position:absolute;
+    left:0;
+    top:0;
+}
+
+#welcomeScreen{
+    display:flex;
+}
+
+/* ---------- LOGO ---------- */
+
+.logo{
+
+    width:170px;
+
+    animation:logoFloat 3s infinite ease-in-out;
+
+    margin-bottom:25px;
+
+}
+
+@keyframes logoFloat{
+
+0%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(-15px);
+}
+
+100%{
+transform:translateY(0px);
+}
+
+}
+
+/* ---------- TITLE ---------- */
+
+h1{
+
+font-size:48px;
+
+letter-spacing:2px;
+
+margin-bottom:15px;
+
+text-shadow:0 0 15px rgba(255,255,255,.4);
+
+}
+
+h2{
+
+font-size:34px;
+
+margin-bottom:25px;
+
+}
+
+p{
+
+font-size:22px;
+
+opacity:.9;
+
+}
+
+/* ---------- 3D SCENE ---------- */
+
+.scene{
+
+width:260px;
+
+height:260px;
+
+perspective:900px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+margin-top:30px;
+
+}
+
+/* ---------- DICE ---------- */
+
+#cube{
+
+width:180px;
+
+height:180px;
+
+position:relative;
+
+transform-style:preserve-3d;
+
+transform:rotateX(-25deg) rotateY(35deg);
+
+cursor:pointer;
+
+animation:cubeFloat 4s ease-in-out infinite;
+
+transition:1s;
+
+}
+
+/* floating */
+
+@keyframes cubeFloat{
+
+0%{
+
+transform:
+rotateX(-25deg)
+rotateY(35deg)
+translateY(0);
+
+}
+
+50%{
+
+transform:
+rotateX(-25deg)
+rotateY(35deg)
+translateY(-18px);
+
+}
+
+100%{
+
+transform:
+rotateX(-25deg)
+rotateY(35deg)
+translateY(0);
+
+}
+
+}
+
+/* ---------- FACE ---------- */
+
+.face{
+
+position:absolute;
+
+width:180px;
+
+height:180px;
+
+background:white;
+
+border-radius:18px;
+
+overflow:hidden;
+
+border:3px solid rgba(255,255,255,.7);
+
+box-shadow:
+
+0 0 25px rgba(255,255,255,.3),
+
+0 0 40px rgba(0,0,0,.4);
+
+}
+
+.face img{
+
+width:100%;
+
+height:100%;
+
+object-fit:cover;
+
+}
+
+/* cube positions */
+
+.front{
+
+transform:rotateY(0deg)
+translateZ(90px);
+
+}
+
+.back{
+
+transform:
+rotateY(180deg)
+translateZ(90px);
+
+}
+
+.right{
+
+transform:
+rotateY(90deg)
+translateZ(90px);
+
+}
+
+.left{
+
+transform:
+rotateY(-90deg)
+translateZ(90px);
+
+}
+
+.top{
+
+transform:
+rotateX(90deg)
+translateZ(90px);
+
+}
+
+.bottom{
+
+transform:
+rotateX(-90deg)
+translateZ(90px);
+
+}
+
+/* ---------- CLICK TEXT ---------- */
+
+#diceScreen h2{
+
+animation:glow 2s infinite;
+
+}
+
+@keyframes glow{
+
+0%{
+
+text-shadow:0 0 5px white;
+
+}
+
+50%{
+
+text-shadow:
+
+0 0 15px white,
+
+0 0 30px cyan,
+
+0 0 50px cyan;
+
+}
+
+100%{
+
+text-shadow:0 0 5px white;
+
+}
+
+}
+
+/* ---------- BUTTON ---------- */
+
+button{
+
+cursor:pointer;
+
+border:none;
+
+outline:none;
+
+transition:.35s;
+
+}
+
+/* ---------- SCROLLBAR ---------- */
+
+::-webkit-scrollbar{
+
+display:none;
+
+}
+/* ==========================================
+   STYLE.CSS - PART 2
+==========================================*/
+
+/* ---------- HOME SCREEN ---------- */
+
+#homeScreen{
+    background:linear-gradient(135deg,#00172d,#003c73);
+}
+
+.menu{
+    display:flex;
+    gap:40px;
+    margin-top:40px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.menu button{
+
+    width:260px;
+    height:260px;
+
+    border-radius:25px;
+
+    overflow:hidden;
+
+    position:relative;
+
+    background:white;
+
+    box-shadow:
+    0 0 25px rgba(255,255,255,.25);
+
+}
+
+.menu button:hover{
+
+transform:translateY(-15px) scale(1.05);
+
+box-shadow:
+
+0 0 35px cyan;
+
+}
+
+.menu button img{
+
+width:100%;
+height:100%;
+object-fit:cover;
+
+}
+
+.menu button span{
+
+position:absolute;
+
+bottom:0;
+
+width:100%;
+
+padding:18px;
+
+background:rgba(0,0,0,.75);
+
+font-size:23px;
+
+font-weight:bold;
+
+}
+
+/* ---------- MAP SCREEN ---------- */
+
+#mapScreen{
+
+background:#021423;
+
+}
+
+.mapContainer{
+
+position:relative;
+
+width:95%;
+
+max-width:1200px;
+
+}
+
+#worldMap{
+
+width:100%;
+
+display:block;
+
+}
+
+/* ---------- LOCATION PINS ---------- */
+
+.pin{
+
+position:absolute;
+
+font-size:34px;
+
+background:none;
+
+border:none;
+
+cursor:pointer;
+
+animation:bounce 1.6s infinite;
+
+transition:.35s;
+
+}
+
+.pin:hover{
+
+transform:scale(1.35);
+
+}
+
+/* Pin Positions */
+
+.brazil{
+
+left:25%;
+
+top:55%;
+
+}
+
+.russia{
+
+left:57%;
+
+top:16%;
+
+}
+
+.india{
+
+left:61%;
+
+top:45%;
+
+}
+
+.china{
+
+left:70%;
+
+top:40%;
+
+}
+
+.southafrica{
+
+left:56%;
+
+top:80%;
+
+}
+
+/* ---------- Bounce ---------- */
+
+@keyframes bounce{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-10px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+}
+
+/* ---------- QUIZ ---------- */
+
+#quizScreen{
+
+background:linear-gradient(135deg,#03233d,#064b73);
+
+padding:40px;
+
+}
+
+.topBar{
+
+width:90%;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:40px;
+
+}
+
+#timer{
+
+width:70px;
+
+height:70px;
+
+border-radius:50%;
+
+background:#ff4444;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:30px;
+
+font-weight:bold;
+
+box-shadow:0 0 20px red;
+
+}
+
+#question{
+
+width:90%;
+
+font-size:32px;
+
+text-align:center;
+
+margin-bottom:40px;
+
+line-height:1.5;
+
+}
+
+#options{
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:25px;
+
+width:90%;
+
+}
+
+.option{
+
+padding:22px;
+
+font-size:22px;
+
+background:white;
+
+color:black;
+
+border-radius:15px;
+
+cursor:pointer;
+
+transition:.35s;
+
+font-weight:bold;
+
+}
+
+.option:hover{
+
+background:#00bfff;
+
+color:white;
+
+transform:scale(1.04);
+
+}
+
+/* ---------- RESULT SCREEN ---------- */
+
+#resultScreen{
+
+background:linear-gradient(135deg,#00172d,#003f6d);
+
+text-align:center;
+
+}
+
+#scoreText{
+
+font-size:34px;
+
+margin-top:30px;
+
+line-height:1.8;
+
+}
+
+#homeButton{
+
+margin-top:40px;
+
+padding:18px 40px;
+
+font-size:22px;
+
+border-radius:12px;
+
+background:#00bfff;
+
+color:white;
+
+font-weight:bold;
+
+transition:.35s;
+
+}
+
+#homeButton:hover{
+
+background:#0095d6;
+
+transform:scale(1.05);
+
+}
+/* ==========================================
+   STYLE.CSS - PART 3
+   Final Animations & Responsive Design
+==========================================*/
+
+/* ---------- FADE ANIMATIONS ---------- */
+
+.fadeIn{
+    animation:fadeIn .8s ease forwards;
+}
+
+.fadeOut{
+    animation:fadeOut .8s ease forwards;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:scale(.95);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+@keyframes fadeOut{
+    from{
+        opacity:1;
+        transform:scale(1);
+    }
+    to{
+        opacity:0;
+        transform:scale(.95);
+    }
+}
+
+/* ---------- DICE ROLL ---------- */
+
+.rollDice{
+
+animation:diceRoll 7s ease-in-out forwards;
+
+}
+
+@keyframes diceRoll{
+
+0%{
+
+transform:
+rotateX(-25deg)
+rotateY(35deg);
+
+}
+
+15%{
+
+transform:
+rotateX(360deg)
+rotateY(270deg);
+
+}
+
+30%{
+
+transform:
+rotateX(720deg)
+rotateY(540deg);
+
+}
+
+45%{
+
+transform:
+rotateX(1080deg)
+rotateY(810deg);
+
+}
+
+60%{
+
+transform:
+rotateX(1440deg)
+rotateY(1080deg);
+
+}
+
+80%{
+
+transform:
+rotateX(1800deg)
+rotateY(1440deg);
+
+}
+
+/* Ends with BRICS logo facing front */
+
+100%{
+
+transform:
+rotateX(1800deg)
+rotateY(1800deg);
+
+}
+
+}
+
+/* ---------- OPTIONS ---------- */
+
+.option.correct{
+
+background:#28a745;
+
+color:white;
+
+animation:correctFlash .6s;
+
+}
+
+.option.wrong{
+
+background:#dc3545;
+
+color:white;
+
+animation:wrongShake .5s;
+
+}
+
+@keyframes correctFlash{
+
+0%{
+
+transform:scale(1);
+
+}
+
+50%{
+
+transform:scale(1.08);
+
+}
+
+100%{
+
+transform:scale(1);
+
+}
+
+}
+
+@keyframes wrongShake{
+
+0%{transform:translateX(0);}
+20%{transform:translateX(-10px);}
+40%{transform:translateX(10px);}
+60%{transform:translateX(-10px);}
+80%{transform:translateX(10px);}
+100%{transform:translateX(0);}
+
+}
+
+/* ---------- COMPLETED PIN ---------- */
+
+.pin.completed{
+
+filter:grayscale(100%);
+
+opacity:.6;
+
+animation:none;
+
+}
+
+/* ---------- TIMER WARNING ---------- */
+
+.warning{
+
+background:#ff0000 !important;
+
+animation:warningPulse .7s infinite;
+
+}
+
+@keyframes warningPulse{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.15);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+/* ---------- SCORE ---------- */
+
+#scoreText{
+
+font-size:40px;
+
+font-weight:bold;
+
+text-shadow:0 0 20px cyan;
+
+}
+
+/* ---------- BUTTON ---------- */
+
+#homeButton{
+
+cursor:pointer;
+
+box-shadow:0 0 20px rgba(0,191,255,.5);
+
+}
+
+#homeButton:hover{
+
+box-shadow:0 0 35px cyan;
+
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media(max-width:1000px){
+
+.scene{
+
+transform:scale(.75);
+
+}
+
+.menu{
+
+flex-direction:column;
+
+align-items:center;
+
+}
+
+.menu button{
+
+width:300px;
+height:220px;
+
+}
+
+#question{
+
+font-size:26px;
+
+}
+
+.option{
+
+font-size:18px;
+
+padding:18px;
+
+}
+
+}
+
+@media(max-width:700px){
+
+h1{
+
+font-size:34px;
+
+}
+
+h2{
+
+font-size:24px;
+
+}
+
+.logo{
+
+width:120px;
+
+}
+
+.scene{
+
+transform:scale(.58);
+
+}
+
+#timer{
+
+width:55px;
+height:55px;
+font-size:24px;
+
+}
+
+#options{
+
+grid-template-columns:1fr;
+
+}
+
+.pin{
+
+font-size:26px;
+
+}
+
+}
+
+/* ---------- END ---------- */
