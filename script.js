@@ -1059,7 +1059,7 @@ flags:[
 "portugal.png",
 "brazil.png",
 "mexico.png",
-"southafrica.png"
+"south Africa.png"
 ],
 
 answer:0
