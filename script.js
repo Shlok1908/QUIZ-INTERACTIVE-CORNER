@@ -45,7 +45,7 @@ Brazil:false,
 Russia:false,
 India:false,
 China:false,
-SouthAfrica:false
+"South Africa": false
 
 };
 
@@ -78,18 +78,23 @@ diceScreen.style.display="flex";
 
 // ---------- Dice ----------
 
-cube.addEventListener("click",function(){
+cube.addEventListener("click", function () {
 
-cube.classList.add("rollDice");
+    cube.style.animation = "none";
 
-setTimeout(function(){
+    void cube.offsetWidth;
 
-hideAll();
+    cube.classList.add("rollDice");
 
-homeScreen.style.display="flex";
+    setTimeout(function () {
 
-},7000);
+        hideAll();
 
+        homeScreen.style.display = "flex";
+
+    }, 7000);
+
+});
 });
 
 // ---------- Home Buttons ----------
