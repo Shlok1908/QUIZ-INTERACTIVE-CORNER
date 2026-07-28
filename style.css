@@ -132,7 +132,8 @@ transform:rotateX(-25deg) rotateY(35deg);
 
 cursor:pointer;
 
-animation:cubeFloat 4s ease-in-out infinite;
+animation: cubeFloat 4s ease-in-out infinite;
+animation-play-state: running;
 
 transition:1s;
 
@@ -692,11 +693,11 @@ transform:scale(1.05);
 }
 
 /* ---------- DICE ROLL ---------- */
-
 .rollDice{
 
-animation:diceRoll 7s ease-in-out forwards;
+animation: diceRoll 7s ease-in-out forwards !important;
 
+}
 }
 
 @keyframes diceRoll{
